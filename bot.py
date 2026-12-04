@@ -1,13 +1,14 @@
 import telebot
 from telebot.types import LabeledPrice
 
-BOT_TOKEN = "9118837226:AAHquo44BLD9UpoMlHN7j7Ybcql03-JQ_tE"
+BOT_TOKEN = "9118837226:AAGIjQsEXn3P6dnhAKb2rLO_jogHyhamOSc"
 NOTION_LINK = "https://coal-atlasaurus-393.notion.site/1-Dictator-OS-5-Plug-and-Play-AI-Workflows-42b8b0e0cd2c80ffbb61c92b84e2c799?pvs=143"
 PRICE_STARS = 500
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
-@bot.message_handler(commands=['start'])
+
+@bot.message_handler(commands=["start"])
 def send_welcome(message):
     text = (
         "⚡ **Dictator OS: 5 Plug-and-Play AI Workflows for macOS**\n\n"
@@ -20,7 +21,7 @@ def send_welcome(message):
         "Tap the button below to unlock instant access (2-minute copy-paste setup):"
     )
     bot.send_message(message.chat.id, text, parse_mode="Markdown")
-    
+
     bot.send_invoice(
         chat_id=message.chat.id,
         title="Dictator OS (5 AI Workflows)",
@@ -28,14 +29,16 @@ def send_welcome(message):
         invoice_payload="dictator_os_pack_v1",
         provider_token="",
         currency="XTR",
-        prices=[LabeledPrice(label="Dictator OS Access", amount=PRICE_STARS)]
+        prices=[LabeledPrice(label="Dictator OS Access", amount=PRICE_STARS)],
     )
+
 
 @bot.pre_checkout_query_handler(func=lambda query: True)
 def checkout(pre_checkout_query):
     bot.answer_pre_checkout_query(pre_checkout_query.id, ok=True)
 
-@bot.message_handler(content_types=['successful_payment'])
+
+@bot.message_handler(content_types=["successful_payment"])
 def got_payment(message):
     success_text = (
         "✅ **Payment received! Welcome to Dictator OS.**\n\n"
@@ -44,6 +47,7 @@ def got_payment(message):
         "Bookmark this page. Setup takes less than 2 minutes!"
     )
     bot.send_message(message.chat.id, success_text, parse_mode="Markdown")
+
 
 print("Бот запущен и готов принимать оплату...")
 bot.infinity_polling()
